@@ -1,5 +1,9 @@
 # Korean STT Router
 
+**[한국어 실험 결과](https://limdoglim.github.io/korean-stt-router/?lang=ko) · [Interactive results in English](https://limdoglim.github.io/korean-stt-router/?lang=en)**
+
+Compare latency, memory, false transcripts and review-only corrections across five Korean speech recognition setups. Switch languages at the top of the page or read the [full report in English](RESULTS.en.md).
+
 한국어 짧은 음성에서 **언제 두 번째 전사 모델을 부를 가치가 있는지** 실험한 Python CLI입니다. Apple Silicon의 MLX에서 동작하며, 모델을 사용자가 준비한 로컬 폴더에서 읽습니다.
 
 합성 음원 100개에서 **Cohere + VAD**는 비음성 20개를 모두 걸러내고 100개를 평균 9.17초에 처리했습니다. **선택 전사**는 16.53초가 걸렸습니다. 주 출력은 같았지만, 보조 후보에서만 수량과 단위 2건, 이름 3건이 맞았습니다. 검토자가 후보를 비교할 때 얻는 이득과 비용을 [실험 결과](RESULTS.md)에 정리했습니다.

@@ -8,3 +8,9 @@
 !transcribe.py
 !test_router.py
 !requirements.txt
+
+!docs/
+docs/*
+!docs/index.html
+!docs/.nojekyll
+!RESULTS.en.md

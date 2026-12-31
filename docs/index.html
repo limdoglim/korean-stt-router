@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="한국어 합성 음원 100개로 비교한 다섯 가지 음성 인식 방식. 무음 오인, 처리 시간, 숫자와 이름 검토 결과를 직접 비교하세요.">
+<meta name="theme-color" content="#f7f7f3">
+<title>두 번 들으면 더 정확할까? · 말소리 실험실</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%235038da'/%3E%3Cpath d='M8 17v6m6-13v20m6-24v28m6-21v14m6-10v6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f7f7f3;--ink:#1d1c2a;--muted:#5e5e6d;--violet:#5538d7;--line:#dedee5;--teal:#097568;--lime:#d7fe84;--paper:#fff;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.24;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--violet)}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;border:none;color:inherit}
+:focus-visible{outline:3px solid #df6e23;outline-offset:4px}
+.wrap{width:min(1140px,90%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap,nav,.brand,.ext,.head,.tabs,.scopehead,.screenfoot,footer .wrap,.links,.trackname,.axis{display:flex;align-items:center}
+header .wrap,.head,.scopehead,.screenfoot,footer .wrap,.axis{justify-content:space-between}
+header .wrap{height:78px}
+.brand{font-size:20px;font-weight:850;letter-spacing:-.055em;gap:10px}
+.brand svg{width:36px;height:36px}
+nav{gap:32px;color:#494856;font-size:15px;font-weight:600}
+.ext{gap:9px;padding:8px 16px;border:1px solid #cac9d1;border-radius:24px;font:600 14px/1.4 -apple-system,sans-serif}
+.ext svg{width:18px;height:18px}
+.hero{padding:72px 0 76px;display:grid;grid-template-columns:1fr 1.08fr;gap:6%;align-items:center}
+.eyebrow,.kicker,.scopehead,.axis,.sectionno,.mono{font:600 12px/1.5 var(--mono);letter-spacing:.07em}
+.eyebrow,.kicker{display:flex;align-items:center;gap:10px;color:var(--violet)}
+.eyebrow:before{content:"";width:26px;height:2px;background:var(--violet)}
+h1{font-size:clamp(48px,5.7vw,79px);line-height:1.11;letter-spacing:-.054em;font-weight:800;margin:20px 0 24px}
+h1 em{color:var(--violet);font-style:normal}
+.lead{color:#484753;font-size:clamp(16px,1.42vw,19px);max-width:490px;line-height:1.75}
+.lead strong{color:var(--ink)}
+.scope{position:relative;background:#201f36;color:white;border-radius:26px;padding:25px 30px 24px;box-shadow:0 18px 30px -22px #21203970;overflow:hidden}
+.scopehead{color:#dcdaf6;font-size:11px}
+.lamps{display:flex;gap:6px}
+.lamps i{width:6px;height:6px;background:#797891;border-radius:50%}
+.lamps i:first-child{background:var(--lime)}
+.scope h2{margin-top:18px;font-size:19px;font-weight:650;letter-spacing:-.03em}
+.readout{display:flex;gap:16px;align-items:center}
+.time{font:650 clamp(54px,5.4vw,76px)/1.06 var(--mono);letter-spacing:-.08em;color:var(--lime)}
+.time small{font:600 .4em -apple-system,sans-serif;margin-left:8px;letter-spacing:-.03em}
+.scopeHint{font-size:13px;color:#cccbe0;line-height:1.5}
+.wave{position:relative;height:106px;background-image:linear-gradient(#faf9ff10 1px,transparent 1px),linear-gradient(90deg,#faf9ff10 1px,transparent 1px);background-size:5% 25%;margin:20px 0 10px;border-block:1px solid #ffffff1f}
+.wave svg{width:100%;height:100%;display:block}
+.wave:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#d0cbff66}
+.axis{font-size:10px;color:#c7c5e0;margin-top:4px}
+.screenfoot{margin-top:20px;gap:5px}
+.screenfoot button{background:none;font-size:14px;flex:1;border:1px solid #ffffff38;border-radius:9px;font-weight:600;padding:8px 3px;color:#e6e2ff}
+.screenfoot button:hover{background:#ffffff17}
+.screenfoot [aria-pressed=true],.screenfoot [aria-pressed=true]:hover{background:var(--lime);color:#1e2431;border-color:var(--lime)}
+#performance,#accuracy,#review,#method{padding-bottom:72px}
+.head{align-items:end;gap:22px;margin-bottom:24px;flex-wrap:wrap}
+h2{font-size:clamp(27px,3vw,38px);font-weight:800;letter-spacing:-.045em}
+.kicker{margin-bottom:9px;gap:8px}
+.kicker span{display:inline-flex;justify-content:center;align-items:center;background:#eae6ff;color:#5034ca;padding:2px 7px;border-radius:5px;letter-spacing:0}
+.tabs{gap:4px;flex-wrap:wrap;padding:5px;background:#eaeae7;border-radius:13px}
+.tabs button{background:none;color:var(--muted);font-size:14px;font-weight:650;padding:7px 14px;border-radius:9px}
+.tabs button:hover{color:var(--violet)}
+.tabs button[aria-pressed=true]{color:var(--paper);background:var(--violet);box-shadow:0 1px 2px #34267317}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.chart{padding:27px 32px 25px}
+.trackname{gap:7px;font-size:15px;font-weight:650}
+.trackname small{color:var(--muted);font-weight:500;font-size:13px}
+.row{display:grid;grid-template-columns:164px 1fr 112px;align-items:center;gap:18px;min-height:48px}
+.bar{height:17px;border-radius:5px;background:#f0f0f4;overflow:hidden}
+.bar i{display:block;height:100%;background:#b7b6cc;border-radius:5px;transition:width .38s ease}
+.row[data-id=cohere_vad] .bar i{background:var(--violet)}
+.row[data-id=select] .bar i{background:#14a28d}
+.row[data-id=cohere_vad] .trackname{color:var(--violet)}
+.row[data-id=select] .trackname{color:var(--teal)}
+.value{font:650 16px var(--mono);letter-spacing:-.035em;text-align:right}
+.value small{font-size:12px;color:var(--muted);margin-left:5px}
+.charttop{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;color:var(--muted);font-size:13px}
+.charttop b{font-size:16px;color:var(--ink)}
+.note{padding:17px 32px;background:#f6f4ff;border-top:1px solid #e7e3ff;font-size:15px;line-height:1.7;color:#423a73}
+.note strong{color:var(--violet)}
+.caption{font-size:14px;color:var(--muted);margin-top:12px}
+.resultintro{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.resultintro article,.finding{padding:25px 28px}
+.big{font-size:clamp(32px,4.5vw,54px);font-weight:770;letter-spacing:-.065em;font-variant-numeric:tabular-nums;line-height:1.4;color:var(--violet);margin-bottom:4px}
+.big span{color:#89889c;font-weight:500;font-size:.68em;vertical-align:10%}
+h3{font-size:20px;font-weight:750;letter-spacing:-.04em}
+article p,.finding p{font-size:15px;color:var(--muted);margin-top:8px}
+.resultintro article:nth-child(2) .big{color:var(--teal)}
+.sheet{padding:5px 24px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:center;padding:16px 8px;border-bottom:1px solid #eeeef1}
+th{color:var(--muted);font-size:14px}
+th:first-child,td:first-child{text-align:left;font-weight:650}
+tr:last-child td{border:0}
+tr.focus{color:var(--violet);font-weight:650}
+tr.assist{color:var(--teal);font-weight:650}
+.reviewgrid{display:grid;grid-template-columns:1fr 1.12fr;gap:18px}
+.flow{padding:26px 28px;background:#242237;color:white;border-radius:22px}
+.flow h3{font-size:20px}
+.flow p{margin-top:8px;color:#dbd9ed;font-size:15px}
+.flowchart{margin:24px 0 16px;display:grid;grid-template-columns:20fr 38fr 42fr;gap:4px}
+.flowchart div{padding:13px 2px;border-radius:10px;background:#4b4962;text-align:center;font-size:13px;color:#fff}
+.flowchart strong{display:block;font:700 25px var(--mono);margin-bottom:4px}
+.flowchart div:nth-child(2){background:#a89aff;color:#201c49}
+.flowchart div:nth-child(3){background:var(--lime);color:#20261d}
+.finding{display:flex;flex-direction:column;justify-content:center}
+.gains{display:grid;grid-template-columns:repeat(3,1fr);margin:19px 0 10px}
+.gains div{border-left:1px solid var(--line);text-align:center;font-size:14px;color:var(--muted)}
+.gains div:first-child{border:0}
+.gains b{font-size:36px;color:var(--teal);display:block;line-height:1.3}
+.gains div:last-child b{color:var(--muted)}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-size:18px;font-weight:650;display:flex;justify-content:space-between;gap:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--violet);font:23px var(--mono)}
+details[open] summary:after{content:"−"}
+details p{color:var(--muted);max-width:880px;margin-bottom:20px}
+.links{gap:12px;flex-wrap:wrap;margin-top:24px}
+.links a{padding:10px 18px;background:#ebe8fc;color:#4c35ba;font-size:15px;font-weight:700;border-radius:11px}
+.links a:hover{background:#dfd9ff}
+footer{border-top:1px solid var(--line);padding:24px 0 30px;font-size:13px;color:var(--muted)}
+footer .wrap{gap:16px}
+footer a{white-space:nowrap}
+@media(max-width:950px){
+.hero{gap:4%;padding:56px 0}.scope{padding:23px}.screenfoot button{font-size:12px}.scopeHint{font-size:12px}
+nav{gap:20px}.brand{font-size:18px}.wrap{width:92%}.reviewgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+.wrap{max-width:580px;width:90%}header .wrap{height:64px}.brand svg{width:30px;height:30px}nav>a:not(.ext){display:none}.ext{font-size:13px;padding:6px 12px}
+.hero{grid-template-columns:1fr;gap:30px;padding:42px 0 48px}
+h1{font-size:clamp(44px,11.5vw,64px);margin:15px 0 16px}.lead{font-size:16px}
+.scope{padding:21px 22px 22px;border-radius:20px}.scope h2{margin-top:12px;font-size:17px}.scopehead{font-size:10px}.time{font-size:54px}
+.wave{height:79px;margin:15px 0 7px}.screenfoot{margin-top:14px}.screenfoot button{font-size:13px}.head{gap:16px;margin-bottom:16px}
+.tabs{width:100%;gap:0;flex-wrap:nowrap;padding:4px}.tabs button{font-size:13px;flex:1;padding:7px 0;white-space:nowrap}
+.chart{padding:20px}.row{grid-template-columns:1fr auto;gap:6px;min-height:58px;margin-top:5px}.bar{grid-column:1/3;height:12px;grid-row:2}
+.charttop{font-size:12px}.charttop b{font-size:14px}.value,.trackname{font-size:14px}
+.note{padding:16px 20px}.resultintro,.reviewgrid{grid-template-columns:1fr;gap:12px}.resultintro article,.finding,.flow{padding:20px}
+#performance,#accuracy,#review,#method{padding-bottom:48px}.sheet{padding:4px 10px}table{font-size:13px;table-layout:fixed}
+th,td{padding:12px 2px;word-break:normal;line-height:1.4}th{font-size:12px}th:first-child,td:first-child{width:31%;font-size:12px}th:last-child,td:last-child{width:18%}
+.links{gap:8px}.links a{padding:9px 11px;font-size:14px}summary{font-size:16px}.caption{font-size:13px}
+}
+@media(max-width:370px){.screenfoot button{font-size:11px}.scope{padding:18px 14px}.time{font-size:45px}.tabs button{font-size:12px}.flowchart div{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+@media print{header nav,button,.links,footer{display:none}body{background:white}.hero{padding:20px 0}section,.panel{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#5538d7"/><path d="M8 17v6m6-13v20m6-24v28m6-21v14m6-10v6" stroke="white" stroke-width="3" stroke-linecap="round"/></svg><span data-en="Speech Lab">말소리 실험실</span></a>
+  <nav>
+   <a href="#performance" data-en="Speed">처리 속도</a><a href="#accuracy" data-en="Accuracy">정확도</a><a href="#method" data-en="Method">실험 방법</a>
+   <div class="languages" role="group" aria-label="Language / 언어"><button type="button" lang="ko" data-lang="ko" aria-pressed="true">한국어</button><button type="button" lang="en" data-lang="en" aria-pressed="false">English</button></div>
+   <a class="ext" href="https://github.com/limdoglim/korean-stt-router" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><span>GitHub ↗</span></a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div>
+   <div class="eyebrow">KOREAN STT　/　100 CLIPS</div>
+   <h1><span data-en="Does a second">두 번 들으면</span><br><em data-en="listen help?">더 정확할까?</em></h1>
+   <p class="lead" data-en="We tested five ways to transcribe short Korean clips. A second model found five extra correct answers for review. It never changed the primary transcript.">짧은 한국어 음원 100개를 다섯 가지 방식으로 받아썼습니다. 두 번째 모델이 숫자와 이름 다섯 건을 더 맞혔지만, 최종 전사문은 그대로였습니다.</p>
+  </div>
+  <figure class="scope">
+   <div class="scopehead"><span data-en="TOTAL TIME　/　100 CLIPS">100개 처리 시간</span><span class="lamps" aria-hidden="true"><i></i><i></i><i></i></span></div>
+   <div aria-live="polite" aria-atomic="true"><h2 id="heroName">Cohere + VAD</h2>
+   <div class="readout"><div class="time"><span id="heroTime">9.17</span><small data-en="s">초</small></div><span class="scopeHint" id="heroHint"></span></div></div>
+   <div class="wave" aria-hidden="true"><svg id="waveform" viewBox="0 0 500 100" preserveAspectRatio="none"></svg></div>
+   <div class="axis" aria-hidden="true"><span>0 s</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25 s</span></div>
+   <div class="screenfoot" role="group" aria-label="Configuration / 비교 구성">
+    <button data-model="cohere_vad" aria-pressed="true">Cohere + VAD</button>
+    <button data-model="select" aria-pressed="false" data-en="Selective">선택 전사</button>
+    <button data-model="whisper" aria-pressed="false">Whisper</button>
+   </div>
+  </figure>
+ </section>
+ <section id="performance">
+  <div class="head"><div><div class="kicker"><span>01</span> PERFORMANCE</div><h2 data-en="What does a second pass cost?">두 번째 모델의 비용은?</h2></div>
+   <div class="tabs" role="group" aria-label="Metric / 지표">
+    <button data-metric="total" aria-pressed="true" data-en="100 clips">100개 합계</button>
+    <button data-metric="median" aria-pressed="false" data-en="Median">중앙값</button>
+    <button data-metric="p95" aria-pressed="false">p95</button>
+    <button data-metric="speech" aria-pressed="false" data-en="Speech">발화만</button>
+    <button data-metric="memory" aria-pressed="false" data-en="Memory">메모리</button>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="chart" aria-live="polite" aria-atomic="true">
+    <div class="charttop"><b id="chartTitle"></b><span data-en="Lower is better ↓">낮을수록 좋음 ↓</span></div>
+    <div id="bars"></div>
+   </div>
+   <div class="note" id="takeaway"></div>
+  </div>
+  <p class="caption" data-en="Each system ran twice after warm-up. Timing includes file reading, voice detection when enabled, inference and routing. Model loading and output writes are excluded.">예열 후 두 번 측정했습니다. 파일 읽기, 음성 감지, 모델 호출과 선택에 걸린 시간입니다. 모델 로딩과 결과 저장은 제외했습니다.</p>
+ </section>
+ <section id="accuracy">
+  <div class="head"><div><div class="kicker"><span>02</span> ACCURACY</div><h2 data-en="What stopped the false transcripts?">무음 오인을 줄인 건 무엇일까?</h2></div></div>
+  <div class="resultintro">
+   <article class="panel"><h3 data-en="Whisper · false transcripts">Whisper의 비음성 오인</h3><div class="big">20 <span>→</span> 0 <span>/ 20</span></div><p data-en="With voice activity detection (VAD), Whisper skipped all 20 clips containing only silence or noise.">음성 활동 감지기(VAD)를 앞에 두자 무음과 잡음 20개 모두에서 전사를 생략했습니다.</p></article>
+   <article class="panel"><h3 data-en="Cohere · false transcripts">Cohere의 비음성 오인</h3><div class="big">3 <span>→</span> 0 <span>/ 20</span></div><p data-en="Cohere alone produced text for a low hum, a tone and an impact. VAD filtered all three, without a second model.">저주파 잡음, 신호음, 충격음에서 한 번씩 글자를 냈습니다. VAD만 추가해도 세 건이 사라졌습니다.</p></article>
+  </div>
+  <div class="panel sheet">
+   <table aria-label="Correct out of 20 / 20개 중 정답 수">
+    <thead><tr><th scope="col" data-en="System">구성</th><th scope="col" data-en="Value + unit">숫자와 단위</th><th scope="col" data-en="Name">이름</th><th scope="col" data-en="Short clip">짧은 말</th><th scope="col" data-en="English">영문 철자</th></tr></thead>
+    <tbody>
+     <tr><td>Whisper</td><td>10</td><td>9</td><td>9</td><td>3</td></tr>
+     <tr><td>Whisper + VAD</td><td>10</td><td>9</td><td>9</td><td>3</td></tr>
+     <tr><td>Cohere</td><td>11</td><td>9</td><td>11</td><td>7</td></tr>
+     <tr class="focus"><td>Cohere + VAD</td><td>11</td><td>9</td><td>11</td><td>7</td></tr>
+     <tr class="assist"><td data-en="Selective">선택 전사</td><td>11</td><td>9</td><td>11</td><td>7</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="caption" data-en="Correct answers out of 20 per column. All systems returned text for all 20 short utterances. A name or English word can be correct even if the rest of the sentence is wrong.">각 열은 20개 중 정답 수입니다. 모두 짧은 말 20개에 응답했습니다. 이름과 영문 철자는 해당 단어만 맞아도 인정했습니다.</p>
+ </section>
+ <section id="review">
+  <div class="head"><div><div class="kicker"><span>03</span> HUMAN REVIEW</div><h2 data-en="When is another opinion useful?">보조 후보는 언제 도움이 될까?</h2></div></div>
+  <div class="reviewgrid">
+   <div class="flow"><h3 data-en="Where the 100 clips went">음원 100개의 처리 경로</h3>
+    <div class="flowchart"><div><strong>20</strong><span data-en="Skipped">비음성</span></div><div><strong>38</strong><span data-en="One model">한 모델</span></div><div><strong>42</strong><span data-en="Two models">두 모델</span></div></div>
+    <p data-en="Cohere handled all 80 speech clips. Whisper checked 21 clips with possible names or quantities. TeamUNIVA checked 21 for English.">발화 80개는 Cohere가 먼저 읽었습니다. 숫자·이름이 의심된 21개는 Whisper, 한영 혼용이 예상된 21개는 TeamUNIVA에 한 번 더 물었습니다.</p>
+   </div>
+   <div class="panel finding"><h3 data-en="Only the second model got these right">보조 모델만 맞힌 항목</h3>
+    <div class="gains"><div><b>+2</b><span data-en="Value + unit">숫자와 단위</span></div><div><b>+3</b><span data-en="Name">이름</span></div><div><b>0</b><span data-en="English">영문 철자</span></div></div>
+    <p data-en="These answers were available for review. None replaced the first transcript automatically, so they do not count toward the accuracy table.">검토자가 비교할 수 있도록 두 답을 남겼습니다. 자동 교체하지 않은 다섯 건은 위 정확도 표에 더하지 않았습니다.</p>
+   </div>
+  </div>
+ </section>
+ <section id="method">
+  <div class="head"><div><div class="kicker"><span>04</span> METHOD</div><h2 data-en="How to read these results">실험 방법과 한계</h2></div></div>
+  <details open><summary data-en="What did the models hear?">어떤 음원을 사용했나요?</summary><p data-en="We used four synthetic voices and new scripts after a separate 96-clip pilot. Each of five groups had 20 clips: everyday speech, short utterances, Korean with English segments, names with quantities, and non-speech. Audio was 16 kHz mono, about 196 seconds in total. English segments were synthesized separately. Human conversations were not tested.">예비 실험 96개와 대본이 겹치지 않도록 네 가지 합성 목소리로 새 음원을 만들었습니다. 일반 발화, 짧은 말, 한영 혼용, 수량·인명, 비음성 각 20개로 총 196초입니다. 16kHz 모노이며 영어 구간은 따로 합성해 연결했습니다. 실제 사람의 회화는 검증하지 않았습니다.</p></details>
+  <details><summary data-en="How were the models selected?">모델을 어떻게 골랐나요?</summary><p data-en="The pilot compared Whisper large-v3-turbo FP16, Cohere Transcribe 2 8-bit, Korean TeamUNIVA Qwen3-ASR 4-bit, base Qwen3-ASR 8-bit and a direct-audio Gemma 4 12B setup. The follow-up used the first three. Boolean hints flagged expected names, quantities and English. Models never received the reference text.">예비 실험에서는 Whisper large-v3-turbo FP16, Cohere Transcribe 2 8비트, TeamUNIVA 한국어 Qwen3-ASR 4비트, 기본 Qwen3-ASR 8비트, Gemma 4 12B 직접 음성을 비교했습니다. 후속 실험에는 앞의 세 모델을 사용했습니다. 수량·인명·혼용의 예상 여부만 라우팅에 사용했고 모델에 정답은 주지 않았습니다.</p></details>
+  <details><summary data-en="How were errors scored?">채점 오류와 반복 측정은 어떻게 처리했나요?</summary><p data-en="A scoring bug initially confused a Korean grammatical particle with a numeral. We corrected it, checked decimal and sign errors, and reran the same clips. Accuracy uses the first pass and timing uses both passes. The test still has 100 unique clips. Equal name scores hide three unique wins on each side for Whisper and selective routing.">첫 채점기가 조사 ‘이’를 숫자로 잘못 읽어 이를 수정했습니다. 소수점과 부호 반례를 확인하고 같은 음원을 다시 측정했습니다. 정확도는 첫 회, 시간은 두 회를 사용했습니다. 표본은 여전히 100개입니다. 이름 점수가 같아도 Whisper와 선택 전사가 각자만 맞힌 이름은 세 개씩입니다.</p></details>
+  <details><summary data-en="Will these timings transfer to other workloads?">다른 환경에서도 같은 속도가 나오나요?</summary><p data-en="The measurements are from one Apple Silicon setup with a 20% non-speech share. Memory is the largest combined process footprint observed after a request. The waveform is decorative. The marker shows the actual mean time for 100 clips. Results do not establish performance on long meetings or statistical non-inferiority.">Apple Silicon 한 환경에서 비음성이 20%인 자료로 측정했습니다. 메모리는 응답 직후 관련 프로세스의 물리 점유량 합 중 최대 관측값입니다. 상단 파형은 설명용이며 표시선은 실제 100개 평균 처리 시간입니다. 장시간 회의 성능이나 통계적 비열등성을 입증하는 결과는 아닙니다.</p></details>
+  <div class="links"><a href="https://github.com/limdoglim/korean-stt-router" data-en="Code on GitHub ↗">코드 보기 ↗</a><a href="https://github.com/limdoglim/korean-stt-router/blob/main/RESULTS.md" id="report" data-en="Full report ↗">상세 보고서 ↗</a><a href="https://github.com/limdoglim/korean-stt-router/blob/main/results.csv" data-en="Data (CSV) ↗">집계 데이터 CSV ↗</a></div>
+ </section>
+</main>
+<footer><div class="wrap"><span data-en="Speech Lab · Korean STT on synthetic clips">말소리 실험실 · 한국어 합성 음성 전사 실험</span><a href="#top" data-en="Back to top ↑">맨 위로 ↑</a></div></footer>
+<style>
+.languages{display:flex;gap:2px;padding:3px;background:#eaeae7;border-radius:10px}
+.languages button{font-size:13px;padding:4px 10px;color:#515062;background:none;border-radius:7px;font-weight:600}
+.languages [aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #28274319;color:var(--violet)}
+:lang(en) body{word-break:normal}
+html[lang=en] h1{font-size:clamp(43px,5.32vw,71px);letter-spacing:-.033em;font-weight:770}
+html[lang=en] h2{letter-spacing:-.032em}
+html[lang=en] .eyebrow,html[lang=en] .kicker{letter-spacing:.075em}
+html[lang=en] .lead{line-height:1.55}
+@media(max-width:900px){nav{gap:15px}.ext{padding:8px 11px}.languages button{padding:4px 7px}}
+@media(max-width:760px){nav{gap:10px}.ext span{display:none}.ext{padding:7px}.languages button{font-size:12px}html[lang=en] h1{font-size:clamp(39px,10.4vw,61px)}html[lang=en] .tabs button{font-size:12px}}
+@media(max-width:390px){.brand{gap:6px;font-size:16px}.brand svg{width:25px;height:25px}.languages button{padding:4px 6px}.ext{display:none}nav{gap:4px}.scopeHint{font-size:11px}}
+</style>
+<script>
+const $=id=>document.getElementById(id);
+const models=[
+ ['whisper','Whisper',23.42,234.7,245.3,237.6,2.73],
+ ['whisper_vad','Whisper + VAD',18.91,234.7,247.2,237.8,2.73],
+ ['cohere','Cohere',10.74,108.1,156.0,111.6,3.22],
+ ['cohere_vad','Cohere + VAD',9.17,106.4,163.0,114.0,3.21],
+ ['select','선택 전사',16.53,121.6,388.2,197.9,7.33]
+];
+const metrics={
+ total:[2,2,'s','음원 100개 평균 처리 시간','Mean time for 100 clips','선택 전사는 Whisper 단독보다 29% 빨리 끝났지만, Cohere + VAD보다 약 80% 더 오래 걸렸습니다.','Selective routing took 29% less time than Whisper alone and about 80% more time than Cohere + VAD.'],
+ median:[3,1,'ms','전체 클립 중앙값','Median latency per clip','비음성 20개를 건너뛰어도 Whisper의 중앙값은 거의 같습니다. 100개 합계에서는 4.51초가 줄었습니다.','Skipping 20 non-speech clips barely changed the Whisper median, but saved 4.51 seconds across 100 clips.'],
+ p95:[4,1,'ms','느린 구간의 지연 시간','95th percentile latency','전체 요청의 95%가 이 시간 안에 끝났습니다. 두 번째 모델까지 기다리는 선택 전사는 388.2ms로 가장 길었습니다.','95% of requests completed within the time shown. Waiting for a second model pushed selective routing to 388.2 ms, the highest p95.'],
+ speech:[5,1,'ms','발화 80개 중앙값','Median for speech only','비음성을 제외하면 선택 전사의 중앙값은 121.6ms에서 197.9ms로 늘어납니다. 발화 80개 중 42개에서 두 모델을 불렀습니다.','Excluding non-speech raises the selective median from 121.6 to 197.9 ms. A second model ran on 42 of 80 speech clips.'],
+ memory:[6,2,'GiB','최대 관측 메모리','Peak observed memory','세 모델을 준비한 선택 전사는 7.33GiB를 사용했습니다. Cohere + VAD와 비교하면 4.12GiB가 더 필요했습니다.','Keeping three models ready used 7.33 GiB, an extra 4.12 GiB compared with Cohere + VAD.']
+};
+let model='cohere_vad', metric='total', en=false;
+function label(row){return en&&row[0]==='select'?'Selective':row[1]}
+const textNodes=Array.from(document.querySelectorAll('[data-en]'),node=>[node,node.textContent]);
+function choose(key,value){
+ document.querySelectorAll('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===value)));
+}
+function renderScope(){
+ const row=models.find(r=>r[0]===model);
+ $('heroName').textContent=label(row);
+ $('heroTime').textContent=row[2].toFixed(2);
+ $('heroHint').textContent=({cohere_vad:['가장 빠른 구성','Fastest setup'],select:['42건 추가 확인','42 second passes'],whisper:['단독 전사 기준','Baseline']})[model][Number(en)];
+ choose('model',model);
+ const marker=row[2]*20;
+ const ns='http://www.w3.org/2000/svg', wave=$('waveform');
+ wave.replaceChildren();
+ function add(type,attrs){
+   const el=document.createElementNS(ns,type);
+   Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+   wave.append(el);
+ }
+ for(let i=0;i<125;i++){
+  const x=2+4*i;
+  const env=[[41,14,32],[85,10,15],[132,22,43],[199,11,20],[243,17,37],[290,13,14],[346,26,34],[402,9,12],[450,18,39]].reduce((sum,[pos,width,height])=>sum+height*Math.exp(-((x-pos)**2)/(2*width*width)),2);
+  const h=env*(.37+.63*Math.abs(Math.sin(i*48.11)*Math.cos(i*.52)));
+  add('path',{d:'M'+x+' '+(50-h)+' v'+(2*h),stroke:x<=marker?'#d7fe84':'#a99af8','stroke-width':2.5,'stroke-linecap':'round'});
+ }
+ add('path',{d:'M'+marker+' 0V100',stroke:'#f8fff2','stroke-width':1.6});
+ add('path',{d:'M'+(marker-5)+' 0h10l-5 7z',fill:'#f8fff2'});
+}
+function renderChart(){
+ const [idx,digits,unit,ko,title,tip,tipEn]=metrics[metric];
+ choose('metric',metric);
+ $('chartTitle').textContent=en?title:ko;
+ $('takeaway').textContent=en?tipEn:tip;
+ const max=Math.max(...models.map(row=>row[idx]));
+ const lines=models.map(row=>{
+  const line=document.createElement('div');
+  line.className='row';line.dataset.id=row[0];
+  const name=document.createElement('div');name.className='trackname';name.textContent=label(row);
+  const bar=document.createElement('div');bar.className='bar';bar.setAttribute('aria-hidden','true');
+  const fill=document.createElement('i');fill.style.width=(100*row[idx]/max)+'%';bar.append(fill);
+  const value=document.createElement('div');value.className='value';value.textContent=row[idx].toFixed(digits);
+  const u=document.createElement('small');u.textContent=unit==='s'&&!en?'초':unit;value.append(u);
+  line.append(name,bar,value);return line;
+ });
+ $('bars').replaceChildren(...lines);
+}
+function language(lang){
+ en=lang==='en';
+ const code=en?'en':'ko';
+ document.documentElement.lang=code;
+ document.title=en?'Does a second listen help? · Speech Lab':'두 번 들으면 더 정확할까? · 말소리 실험실';
+ document.querySelector('meta[name=description]').content=en?'Five Korean ASR setups compared on 100 synthetic clips. Explore accuracy, latency and memory.':'한국어 합성 음원 100개로 비교한 다섯 가지 음성 인식 방식. 무음 오인과 처리 시간을 비교하세요.';
+ for(const [node,ko] of textNodes)node.textContent=en?node.dataset.en:ko;
+ $('report').href='https://github.com/limdoglim/korean-stt-router/blob/main/'+(en?'RESULTS.en.md':'RESULTS.md');
+ choose('lang',code);renderScope();renderChart();
+ document.querySelector('table').setAttribute('aria-label',en?'Correct answers out of 20':'20개 중 정답 수');
+}
+document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>{model=b.dataset.model;renderScope()});
+document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;renderChart()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
+ language(b.dataset.lang);
+ const url=new URL(location.href);
+ url.searchParams.set('lang',b.dataset.lang);
+ try{history.replaceState(null,'',url.href)}catch{}
+});
+language(new URLSearchParams(location.search).get('lang'));
+</script>
+</body>
+</html>
