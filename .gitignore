@@ -1,0 +1,10 @@
+# Keep local inputs, transcriptions, weights and caches out of version control.
+*
+!.gitignore
+!README.md
+!RESULTS.md
+!results.csv
+!router.py
+!transcribe.py
+!test_router.py
+!requirements.txt
